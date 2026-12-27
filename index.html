@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#f5f6f7">
+    <meta name="description" content="毎日のトレーニングとコンディションを記録する、あなた専用のノート。">
+    <link rel="manifest" href="./manifest.webmanifest">
+    <link rel="icon" href="./icons/icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="./icons/icon-180.png">
+    <link rel="stylesheet" href="./styles.css">
+    <title>TRAINING NOTE</title>
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <a class="brand" href="#" data-page="home" aria-label="TRAINING NOTE ホーム">
+          <span class="brand-mark">T</span>
+          <span class="brand-copy"><strong>TRAINING</strong><small>PERSONAL LOG</small></span>
+        </a>
+        <nav class="side-nav" aria-label="メインメニュー">
+          <button class="nav-item active" data-page="home"><span class="nav-icon">⌂</span>ホーム</button>
+          <button class="nav-item" data-page="record"><span class="nav-icon">＋</span>記録</button>
+          <button class="nav-item" data-page="history"><span class="nav-icon">▤</span>履歴</button>
+          <button class="nav-item" data-page="analysis"><span class="nav-icon">⌁</span>分析</button>
+          <button class="nav-item" data-page="settings"><span class="nav-icon">⚙</span>設定</button>
+        </nav>
+        <div class="sidebar-bottom">
+          <span class="privacy-dot"></span>
+          <span>データはこの端末に保存</span>
+        </div>
+      </aside>
+
+      <main class="main-content">
+        <header class="topbar">
+          <div class="mobile-brand"><span class="brand-mark">T</span><strong>TRAINING NOTE</strong></div>
+          <div class="date-label" id="today-label"></div>
+          <button class="avatar-button" data-page="settings" aria-label="設定を開く">K</button>
+        </header>
+
+        <section class="page active" id="page-home" aria-labelledby="home-title">
+          <div class="page-heading">
+            <div><p class="eyebrow">YOUR TRAINING JOURNAL</p><h1 id="home-title">おかえりなさい、Kさん</h1><p class="subheading">今日も自分のペースでいきましょう。</p></div>
+            <button class="button button-dark" data-page="record"><span>＋</span> 記録する</button>
+          </div>
+
+          <div class="home-grid">
+            <article class="card condition-card">
+              <div class="card-top"><div><p class="eyebrow">TODAY'S CONDITION</p><h2>今日のコンディション</h2></div><span class="status-pill"><i></i>いい感じ</span></div>
+              <div class="condition-score">
+                <div class="score-ring"><strong>82</strong><span>GOOD</span></div>
+                <div class="condition-copy"><strong>調子は上向きです</strong><p>最近の記録をもとにした目安です。体の声に合わせて調整しましょう。</p><span class="sample-tag">サンプル表示</span></div>
+              </div>
+              <div class="condition-details">
+                <div><span class="detail-icon mint">↗</span><span>疲労度</span><strong>低め <small>サンプル</small></strong></div>
+                <div><span class="detail-icon lavender">◷</span><span>今週の運動</span><strong id="condition-sessions">—</strong></div>
+              </div>
+            </article>
+
+            <article class="card week-card">
+              <div class="card-top"><div><p class="eyebrow">THIS WEEK</p><h2>週間トレーニング</h2></div><button class="text-button" data-page="history">履歴を見る <span>→</span></button></div>
+              <div class="week-summary"><strong id="week-count">0<span>回</span></strong><span>今週のトレーニング</span><span class="week-volume"><b id="week-minutes">0</b> 分</span></div>
+              <div class="week-bars" id="week-bars" aria-label="曜日別トレーニング時間"></div>
+              <div class="week-legend"><span><i class="legend-dot"></i> トレーニング時間</span><span id="actual-week-label">実際の記録</span></div>
+            </article>
+
+            <article class="card coach-card">
+              <div class="coach-symbol">✳</div>
+              <div class="coach-content"><p class="eyebrow">YOUR AI COACH <span class="sample-tag">サンプル</span></p><h2>強くなるのは、休む日も。</h2><p>今週は運動のリズムができています。今日は軽いストレッチで体を整えて、次のトレーニングに備えるのもおすすめです。</p><button class="text-button" data-page="record">コンディションを記録する <span>→</span></button></div>
+              <div class="coach-spark">✳</div>
+            </article>
+
+            <article class="card recent-card">
+              <div class="card-top"><div><p class="eyebrow">RECENT ACTIVITY</p><h2>最近の記録</h2></div><button class="text-button" data-page="history">すべて見る <span>→</span></button></div>
+              <div class="recent-list" id="home-recent"></div>
+            </article>
+          </div>
+        </section>
+
+        <section class="page" id="page-record" aria-labelledby="record-title">
+          <div class="page-heading"><div><p class="eyebrow">MAKE IT COUNT</p><h1 id="record-title">トレーニングを記録</h1><p class="subheading">小さな積み重ねが、あなたの力になる。</p></div></div>
+          <div class="record-layout">
+            <article class="card record-card">
+              <div class="record-tabs" role="tablist" aria-label="記録の種類">
+                <button class="record-tab active" data-type="strength" role="tab"><span>✦</span> 筋トレ</button>
+                <button class="record-tab" data-type="run" role="tab"><span>↗</span> ラン</button>
+                <button class="record-tab" data-type="bike" role="tab"><span>⌁</span> バイク</button>
+                <button class="record-tab" data-type="weight" role="tab"><span>◉</span> 体重</button>
+                <button class="record-tab" data-type="fatigue" role="tab"><span>♡</span> 疲労</button>
+              </div>
+              <form id="record-form">
+                <div class="form-date-row"><div class="field"><label for="record-date">日付</label><input id="record-date" name="date" type="date" required></div><span class="local-note"><i></i> この端末に保存</span></div>
+                <div id="dynamic-fields"></div>
+                <div class="form-actions"><button class="button button-dark button-wide" type="submit">記録を保存 <span>→</span></button><span class="form-hint">いつでも編集・削除できます</span></div>
+              </form>
+            </article>
+            <aside class="record-aside">
+              <article class="card quick-card"><p class="eyebrow">QUICK TIP</p><h3 id="record-tip-title">筋トレの記録</h3><p id="record-tip">種目ごとに記録を追加できます。同じ日に複数の種目を登録しても大丈夫です。</p></article>
+              <article class="card privacy-card"><span class="privacy-icon">◈</span><div><strong>あなたの記録はあなたのもの</strong><p>記録は現在この端末にのみ保存されます。外部サービスには送信しません。</p></div></article>
+            </aside>
+          </div>
+        </section>
+
+        <section class="page" id="page-history" aria-labelledby="history-title">
+          <div class="page-heading"><div><p class="eyebrow">YOUR JOURNEY</p><h1 id="history-title">トレーニング履歴</h1><p class="subheading">積み重ねてきた時間を振り返ろう。</p></div><button class="button button-outline" data-page="record">＋ 新しく記録</button></div>
+          <article class="card history-card">
+            <div class="history-toolbar"><div class="segmented" role="group" aria-label="表示期間"><button class="active" data-period="day">日別</button><button data-period="week">週別</button><button data-period="month">月別</button></div><span class="data-key"><i class="sample-key"></i>サンプル <i class="real-key"></i>実際の記録</span></div>
+            <div class="history-list" id="history-list"></div>
+          </article>
+        </section>
+
+        <section class="page" id="page-analysis" aria-labelledby="analysis-title">
+          <div class="page-heading"><div><p class="eyebrow">SEE YOUR PROGRESS</p><h1 id="analysis-title">トレーニング分析</h1><p class="subheading">記録から見える、あなたの変化。</p></div><span class="period-pill">過去 8 週間</span></div>
+          <div class="analysis-grid">
+            <article class="card chart-card"><div class="chart-heading"><div><p class="eyebrow">STRENGTH</p><h2>筋力の推移</h2></div><span class="sample-tag">サンプルデータ</span></div><div class="chart-metric"><strong>62.5 <small>kg</small></strong><span class="trend-up">↗ +5.0 kg</span></div><div class="chart-wrap" id="chart-strength"></div><div class="chart-foot"><span>8週間前</span><span>現在</span></div></article>
+            <article class="card chart-card"><div class="chart-heading"><div><p class="eyebrow">RUNNING</p><h2>走力の推移</h2></div><span class="sample-tag">サンプルデータ</span></div><div class="chart-metric"><strong>5:32 <small>/km</small></strong><span class="trend-up">↗ 18秒 改善</span></div><div class="chart-wrap" id="chart-run"></div><div class="chart-foot"><span>8週間前</span><span>現在</span></div></article>
+            <article class="card chart-card"><div class="chart-heading"><div><p class="eyebrow">CYCLING</p><h2>バイクパワーの推移</h2></div><span class="sample-tag">サンプルデータ</span></div><div class="chart-metric"><strong>185 <small>W</small></strong><span class="trend-up">↗ +12 W</span></div><div class="chart-wrap" id="chart-bike"></div><div class="chart-foot"><span>8週間前</span><span>現在</span></div></article>
+            <article class="card chart-card"><div class="chart-heading"><div><p class="eyebrow">BODY WEIGHT</p><h2>体重の推移</h2></div><span class="sample-tag">サンプルデータ</span></div><div class="chart-metric"><strong>64.2 <small>kg</small></strong><span class="trend-neutral">安定</span></div><div class="chart-wrap" id="chart-weight"></div><div class="chart-foot"><span>8週間前</span><span>現在</span></div></article>
+          </div>
+          <p class="analysis-note">グラフは画面イメージ用のサンプルデータです。実際の記録が追加された後も、サンプルとは明確に区別して表示します。</p>
+        </section>
+
+        <section class="page" id="page-settings" aria-labelledby="settings-title">
+          <div class="page-heading"><div><p class="eyebrow">YOUR SPACE</p><h1 id="settings-title">設定</h1><p class="subheading">データとアプリの設定。</p></div></div>
+          <div class="settings-grid">
+            <article class="card settings-card"><p class="eyebrow">DATA & PRIVACY</p><h2>データ管理</h2><div class="setting-row"><div><strong>この端末に保存</strong><p>記録データはブラウザ内に安全に保存されます。</p></div><span class="setting-status"><i></i>有効</span></div><div class="setting-row"><div><strong>クラウド同期</strong><p>Supabase連携は後から設定できます。</p></div><span class="coming-soon">準備中</span></div><div class="setting-row"><div><strong>外部サービス連携</strong><p>Garmin・Stravaとの連携は未対応です。</p></div><span class="coming-soon">未対応</span></div></article>
+            <article class="card settings-card"><p class="eyebrow">BACKUP & EXPORT</p><h2>バックアップ・出力</h2><p class="settings-description">実際に記録したデータをダウンロードできます。サンプルデータは含まれません。</p><div class="export-buttons"><button class="button button-dark" id="export-json">JSONを書き出す <span>↓</span></button><button class="button button-outline" id="export-csv">CSVを書き出す <span>↓</span></button></div><label class="button button-subtle import-button" for="import-json">JSONから復元 <span>↑</span><input id="import-json" type="file" accept="application/json,.json" hidden></label><p class="inline-message" id="export-message" aria-live="polite"></p></article>
+            <article class="card settings-card account-card"><p class="eyebrow">ACCOUNT</p><h2>アカウント</h2><div class="profile-row"><span class="profile-avatar">K</span><div><strong>ゲストユーザー</strong><p>アカウント連携なし</p></div><span class="coming-soon">個人利用</span></div></article>
+            <article class="card settings-card sample-settings"><p class="eyebrow">SAMPLE CONTENT</p><h2>サンプルデータ</h2><p class="settings-description">アプリの表示例として用意したデータです。実際のあなたの記録とは別に管理しています。</p><button class="button button-outline" id="toggle-samples">サンプル表示をオフにする</button></article>
+          </div>
+          <p class="app-version">TRAINING NOTE <span>•</span> Prototype 1.0</p>
+        </section>
+      </main>
+    </div>
+
+    <nav class="bottom-nav" aria-label="メインメニュー">
+      <button class="nav-item active" data-page="home"><span class="nav-icon">⌂</span><span>ホーム</span></button>
+      <button class="nav-item" data-page="record"><span class="nav-icon">＋</span><span>記録</span></button>
+      <button class="nav-item" data-page="history"><span class="nav-icon">▤</span><span>履歴</span></button>
+      <button class="nav-item" data-page="analysis"><span class="nav-icon">⌁</span><span>分析</span></button>
+      <button class="nav-item" data-page="settings"><span class="nav-icon">⚙</span><span>設定</span></button>
+    </nav>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <script src="./app.js"></script>
+  </body>
+</html>
